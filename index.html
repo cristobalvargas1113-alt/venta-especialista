@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VENTA ESPECIALISTA INTERNACIONAL · AgroPlanet</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f3;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e3e7e0;--brand:#1f6b3a;--brand-ink:#fff;--s1:#257de0;--good:#0a7a1f;--warn:#9a6a00;--crit:#c22f30;--goodbg:#e6f4e9;--warnbg:#fdf2d6;--critbg:#fbe5e5}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111412;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#2c312d;--brand:#3aa764;--brand-ink:#0b1a10;--s1:#338ced;--good:#3fc15a;--warn:#e0b040;--crit:#f07b7c;--goodbg:#14301b;--warnbg:#33290b;--critbg:#381819}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+header{background:var(--brand);color:var(--brand-ink);padding:max(14px,env(safe-area-inset-top)) 16px 16px}
+header small{opacity:.85;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+header h1{margin:2px 0 0;font-size:20px;line-height:1.2}
+header.hero{position:relative;padding:0;background:#10301c;overflow:hidden;min-height:320px}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,12,.78) 0%,rgba(8,20,12,.25) 45%,rgba(8,20,12,.85) 100%)}
+.hero-in{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:120px;min-height:320px;padding:max(14px,env(safe-area-inset-top)) 16px 14px;max-width:760px;margin:0 auto;color:#fff}
+.logo{width:min(72%,300px);height:auto;display:block}
+.hero h1{margin:0;font-size:24px;line-height:1.1;color:#fff}.sub{font-size:13px;opacity:.92;margin-top:4px}
+#upd{color:#fff;opacity:.85;font-size:12px}
+main{max-width:760px;margin:0 auto;padding:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--ink2)}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+h2{font-size:14px;margin:0 0 8px}
+.bar{display:grid;grid-template-columns:104px 1fr 44px;gap:8px;align-items:center;font-size:12px;padding:5px 0;cursor:pointer;border-radius:6px}
+.bar:active,.bar.on{background:var(--bg)}
+.bar .t{height:12px;background:var(--bg);border-radius:0 4px 4px 0;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.bar .v{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+input[type=search]{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+select{font:inherit;font-size:13px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.count{font-size:12px;color:var(--ink2);margin:6px 2px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.item h3{margin:0 0 4px;font-size:15px}
+.codes{font-size:12px;color:var(--ink2)}
+.codes b{color:var(--ink);font-weight:600}
+.mid{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;gap:8px}
+.price{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.price small{display:block;font-size:11px;font-weight:400;color:var(--ink2)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px}
+.b-good{background:var(--goodbg);color:var(--good)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-crit{background:var(--critbg);color:var(--crit)}
+.act{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;background:var(--brand);color:var(--brand-ink)}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.field{display:block;margin:10px 0;font-size:13px;color:var(--ink2)}.field input{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}a.btn{text-decoration:none;display:inline-block}.note{font-size:12px;color:var(--ink2);margin:8px 0}.empty{text-align:center;color:var(--ink2);padding:30px 10px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 12px max(10px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:10}
+.dock .tot{font-size:12px;color:var(--ink2)}.dock .tot b{display:block;font-size:17px;color:var(--ink)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet>div{background:var(--surface);width:100%;max-height:85vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px;max-width:760px;margin:0 auto}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:6px 9px;border-radius:8px;z-index:30;display:none;max-width:220px}
+footer{font-size:11px;color:var(--ink2);text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<header class="hero">
+<img class="hero-img" src="hero.jpg" alt="Avión carguero con repuestos de maquinaria agrícola">
+<div class="hero-shade"></div>
+<div class="hero-in"><img class="logo" src="logo.png" alt="AgroPlanet">
+<div><h1>VENTA ESPECIALISTA INTERNACIONAL</h1></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small id="upd"></small><button class="btn sec" id="edmode" style="display:none;padding:6px 10px;font-size:13px">Modo editor</button></div></div>
+</header>
+<main>
+<div class="kpis" id="kpis"></div>
+<section class="card"><h2>Stock Miami por categoría (unidades) · toca para filtrar</h2><div id="chart"></div></section>
+<div class="tools">
+<input type="search" id="q" placeholder="Buscar código Perkins, código CAT o descripción" autocomplete="off">
+<div class="row" id="cats"></div>
+<div class="row"><button class="chip on" data-st="all">Todos</button><button class="chip" data-st="in">Con stock</button><button class="chip" data-st="out">Sin stock</button>
+<select id="sort"><option value="cat">Orden: categoría</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option><option value="sd">Stock ↓</option><option value="sa">Stock ↑</option></select></div>
+</div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+<footer>Datos: listado "Precio especial Caterpillar 3054C". Stock referencial en Miami; confirmar disponibilidad y plazo de importación con tu vendedor. Precios en CLP.</footer>
+</main>
+<div class="dock"><div class="tot" id="dockTot"><b>Cotización vacía</b>Agrega productos</div><button class="btn" id="open" disabled>Ver cotización</button></div>
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+<div id="tip"></div>
+<script>
+let DATA=[{"pk": "P4115P015", "cat": "B225-5437", "s": 1282, "d": "PISTON CON ANILLO STD", "p": 77000, "c": "Pistón y camisa"}, {"pk": "105RS", "cat": "105RS", "s": 558, "d": "CAMISA SEMI TERMINADA", "p": 37000, "c": "Pistón y camisa"}, {"pk": "PU5MB0033", "cat": "B225-7772", "s": 0, "d": "JUEGO METAL BANCADA STD", "p": 34000, "c": "Metales de bancada"}, {"pk": "PU5MB0033A", "cat": "B233-3784", "s": 182, "d": "JUEGO METAL BANCADA .010\"", "p": 34000, "c": "Metales de bancada"}, {"pk": "PU5MB0033B", "cat": "B233-3785", "s": 4, "d": "JUEGO METAL BANCADA .020\"", "p": 34000, "c": "Metales de bancada"}, {"pk": "PU5MB0033C", "cat": "B233-3786", "s": 0, "d": "JUEGO METAL BANCADA .030\"", "p": 34000, "c": "Metales de bancada"}, {"pk": "P31137551/61", "cat": "B032-9090/91", "s": 1138, "d": "JUEGO AXIAL STD", "p": 9000, "c": "Metales de bancada"}, {"pk": "P31137312/22", "cat": "B067-6873/74", "s": 3, "d": "JUEGO AXIAL .007\"", "p": 8000, "c": "Metales de bancada"}, {"pk": "PU5ME0034", "cat": "B225-7781", "s": 376, "d": "JUEGO METAL DE BIELA STD 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PU5ME0034A", "cat": "B233-3788", "s": 146, "d": "JUEGO METAL DE BIELA .010\" 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PU5ME0034B", "cat": "B233-3789", "s": 56, "d": "JUEGO METAL DE BIELA .020\" 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PU5ME0034C", "cat": "B233-3790", "s": 0, "d": "JUEGO METAL DE BIELA .030\" 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PT410927", "cat": "B360-3986", "s": 0, "d": "JUEGO METAL DE BIELA STD 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "PT420155", "cat": "B468-7762", "s": 109, "d": "JUEGO METAL DE BIELA .010\" 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "PT420154", "cat": "B468-7769", "s": 54, "d": "JUEGO METAL DE BIELA .020\" 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "PT420153", "cat": "B468-7770", "s": 43, "d": "JUEGO METAL DE BIELA .030\" 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "P3112A005", "cat": "B225-5438", "s": 1143, "d": "BUJE DE BIELA SEMI", "p": 13000, "c": "Bielas"}, {"pk": "P4115C314", "cat": "B225-5453", "s": 168, "d": "BIELA 63,48MM", "p": 104000, "c": "Bielas"}, {"pk": "P4115C364", "cat": "B359-0722", "s": 43, "d": "BIELA 67,99MM", "p": 125000, "c": "Bielas"}, {"pk": "P3212V003", "cat": "B225-5439", "s": 2608, "d": "PERNO PARA BIELA 63,48MM", "p": 4000, "c": "Pernos"}, {"pk": "PT400001", "cat": "B323-9312", "s": 152, "d": "PERNO PARA BIELA 67,99MM", "p": 7000, "c": "Pernos"}, {"pk": "P2418F436", "cat": "B4W-5359", "s": 91, "d": "RETEN DELANTERO", "p": 12000, "c": "Retenes"}, {"pk": "P2418F704", "cat": "B232-7449", "s": 321, "d": "RETEN TRASERO", "p": 38000, "c": "Retenes"}, {"pk": "PU5LT0357", "cat": "B276-3420", "s": 494, "d": "KIT SUPERIOR DE EMPAQUETADURA", "p": 105000, "c": "Kits y empaquetaduras"}, {"pk": "PU5LB0382", "cat": "B272-2232", "s": 20, "d": "KIT INFERIOR (CARTER CERRADO)", "p": 132000, "c": "Kits y empaquetaduras"}, {"pk": "PU5LB0383", "cat": "B237-5942", "s": 11, "d": "KIT INFERIOR (CARTER ABIERTO)", "p": 147000, "c": "Kits y empaquetaduras"}, {"pk": "PZZ90239", "cat": "B232-7400", "s": 0, "d": "CIGUEÑAL PARA BIELA 63,48MM", "p": 1358000, "c": "Cigüeñal"}, {"pk": "PZZ90237", "cat": "B359-0715", "s": 0, "d": "CIGUEÑAL PARA BIELA 67,99MM", "p": 1490000, "c": "Cigüeñal"}, {"pk": "P3681E051", "cat": "B240-7194", "s": 104, "d": "EMPAQUETADURA DE CULATA", "p": 65000, "c": "Kits y empaquetaduras"}, {"pk": "P3112D071", "cat": "B232-7440", "s": 347, "d": "METAL DE LEVA STD", "p": 19000, "c": "Metales de bancada"}, {"pk": "P4132F071", "cat": "B225-8329", "s": 213, "d": "BOMBA DE ACEITE", "p": 279000, "c": "Bomba de aceite"}, {"pk": "P3218A011", "cat": "B225-5501", "s": 716, "d": "PERNO DE CULATA CORTO", "p": 11000, "c": "Pernos"}, {"pk": "P3218A012", "cat": "B225-5502", "s": 462, "d": "PERNO DE CULATA LARGO", "p": 13000, "c": "Pernos"}, {"pk": "P3142H071", "cat": "B225-5495", "s": 152, "d": "VALVULA DE ADMISION", "p": 16000, "c": "Válvulas y culata"}, {"pk": "P3142A151", "cat": "B225-5499", "s": 251, "d": "VALVULA DE ESCAPE", "p": 17000, "c": "Válvulas y culata"}, {"pk": "P3313A012", "cat": "B185-0882", "s": 522, "d": "GUIA DE VALVULA", "p": 2000, "c": "Válvulas y culata"}];const BASE_TS=1796065512548;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Number(n).toLocaleString('es-CL');
+const num=n=>Number(n).toLocaleString('es-CL');
+let cat='all',st='all',cart={},cats=[],editor=false,dbDoc=null,live=false;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function catOf(d){d=String(d).toUpperCase();for(const[k,v]of[['METAL DE BIELA','Metales de biela'],['METAL BANCADA','Metales de bancada'],['METAL DE LEVA','Metales de bancada'],['AXIAL','Metales de bancada'],['PISTON','Pistón y camisa'],['CAMISA','Pistón y camisa'],['CIGUE','Cigüeñal'],['PERNO','Pernos'],['BUJE','Bielas'],['BIELA','Bielas'],['RETEN','Retenes'],['KIT','Kits y empaquetaduras'],['EMPAQUETADURA','Kits y empaquetaduras'],['BOMBA','Bomba de aceite'],['VALVULA','Válvulas y culata'],['GUIA','Válvulas y culata']])if(d.includes(k))return v;return 'Otros'}
+function setData(items,ts){DATA=items.map(d=>({pk:String(d.pk),cat:String(d.cat||''),s:Number(d.s)||0,d:String(d.d),p:Number(d.p)||0,c:catOf(d.d)}));cats=[...new Set(DATA.map(d=>d.c))];if(cat!=='all'&&!cats.includes(cat))cat='all';
+$('#upd').textContent=ts?'Actualizado '+new Date(ts).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';kpis();all()}
+function stockBadge(s){return s<=0?'<span class="badge b-crit">✕ Sin stock</span>':s<20?`<span class="badge b-warn">▲ Poco stock · ${num(s)}</span>`:`<span class="badge b-good">✓ Stock ${num(s)}</span>`}
+function kpis(){const w=DATA.filter(d=>d.s>0);$('#kpis').innerHTML=[[DATA.length,'Productos en oferta'],[w.length,'Con stock'],[DATA.length-w.length,'Sin stock'],[num(DATA.reduce((a,d)=>a+d.s,0)),'Unidades en Miami']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}
+function chart(){const t={};DATA.forEach(d=>t[d.c]=(t[d.c]||0)+d.s);const rows=Object.entries(t).sort((a,b)=>b[1]-a[1]);const mx=(rows[0]&&rows[0][1])||1;
+$('#chart').innerHTML=rows.map(([c,v])=>`<div class="bar ${cat===c?'on':''}" data-c="${esc(c)}" data-tip="${esc(c)}: ${num(v)} unidades"><span>${esc(c)}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><span class="v">${num(v)}</span></div>`).join('')}
+function chips(){$('#cats').innerHTML=['all',...cats].map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${c==='all'?'Todas las categorías':esc(c)}</button>`).join('')}
+function view(){const q=norm($('#q').value.trim());let r=DATA.filter(d=>(cat==='all'||d.c===cat)&&(st==='all'||(st==='in'?d.s>0:d.s<=0))&&(!q||norm(d.pk+' '+d.cat+' '+d.d).includes(q)));
+const so=$('#sort').value;const f={pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,sd:(a,b)=>b.s-a.s,sa:(a,b)=>a.s-b.s,cat:(a,b)=>cats.indexOf(a.c)-cats.indexOf(b.c)}[so];r.sort(f);
+$('#count').textContent=r.length+' producto'+(r.length===1?'':'s');
+$('#list').innerHTML=r.length?r.map(d=>{const n=cart[d.pk]||0,k=esc(d.pk);return `<div class="item"><h3>${esc(d.d)}</h3><div class="codes">Perkins <b>${k}</b> · CAT <b>${esc(d.cat)}</b> · ${esc(d.c)}</div><div class="mid"><div class="price">${fmt(d.p)}<small>precio venta</small></div>${stockBadge(d.s)}</div><div class="act">${editor?`<button class="btn sec" data-e="${k}">Editar</button>`:''}${n?`<div class="qty"><button data-m="${k}">−</button><span>${n}</span><button data-a="${k}">+</button></div>`:`<button class="btn sec" data-a="${k}">Agregar a cotización</button>`}</div></div>`}).join(''):'<div class="empty">No hay productos con esos filtros.</div>'}
+function dock(){const it=Object.entries(cart).filter(e=>e[1]>0&&DATA.find(d=>d.pk===e[0]));const u=it.reduce((a,e)=>a+e[1],0);const t=it.reduce((a,e)=>a+e[1]*DATA.find(d=>d.pk===e[0]).p,0);
+$('#dockTot').innerHTML=u?`<b>${fmt(t)}</b>${u} unidad${u>1?'es':''} · ${it.length} producto${it.length>1?'s':''}`:'<b>Cotización vacía</b>Agrega productos';$('#open').disabled=!u}
+function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('open')}
+function closeSheet(){$('#sheet').classList.remove('open')}
+function sheet(){const it=Object.entries(cart).filter(e=>e[1]>0).map(e=>({...DATA.find(d=>d.pk===e[0]),n:e[1]})).filter(d=>d.pk);const t=it.reduce((a,d)=>a+d.n*d.p,0);
+const m='Cotización repuestos Caterpillar 3054C\n'+it.map(d=>`• ${d.n} × ${d.d} (${d.pk}/${d.cat}) – ${fmt(d.n*d.p)}`).join('\n')+`\nTotal referencial: ${fmt(t)}`;
+openSheet(`<h2 style="font-size:17px">Cotización</h2>`+it.map(d=>`<div class="line"><span>${d.n} × ${esc(d.d)}<br><span class="codes">${esc(d.pk)} / ${esc(d.cat)}</span></span><b>${fmt(d.n*d.p)}</b></div>`).join('')+`<div class="line"><b>Total referencial</b><b>${fmt(t)}</b></div><div class="act" style="justify-content:space-between;margin-top:14px"><button class="btn sec" data-close>Cerrar</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">Enviar por WhatsApp</a></div>`)}
+function all(){chips();chart();view();dock()}
+/* ---- edición (solo Editores) ---- */
+async function save(items){if(!dbDoc)throw new Error('Sin conexión con la base de datos');await dbDoc.set({items:items.map(d=>({pk:d.pk,cat:d.cat,s:d.s,d:d.d,p:d.p})),updatedAt:Date.now()})}
+function editItem(pk){const d=DATA.find(x=>x.pk===pk);if(!d)return;
+openSheet(`<h2 style="font-size:17px">Editar producto</h2><div class="codes">${esc(d.pk)} / ${esc(d.cat)}</div><label class="field">Descripción<input id="f_d" value="${esc(d.d)}"></label><label class="field">Precio venta (CLP)<input id="f_p" type="number" inputmode="numeric" value="${d.p}"></label><label class="field">Stock Miami<input id="f_s" type="number" inputmode="numeric" value="${d.s}"></label><div class="note" id="msg"></div><div class="act" style="justify-content:space-between"><button class="btn sec" data-close>Cancelar</button><button class="btn" id="saveItem">Guardar</button></div>`);
+$('#saveItem').onclick=async()=>{const p=Number($('#f_p').value),s=Number($('#f_s').value),dd=$('#f_d').value.trim();if(!(p>=0)||!(s>=0)||!dd){$('#msg').textContent='Revisa los valores.';return}
+const items=DATA.map(x=>x.pk===pk?{...x,p,s,d:dd}:x);$('#saveItem').disabled=true;try{await save(items);closeSheet()}catch(e){$('#msg').textContent='No se pudo guardar: '+(e.message||e.code);$('#saveItem').disabled=false}}}
+function loadXlsx(){return new Promise((res,rej)=>{if(window.XLSX)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('No se pudo cargar el lector de Excel'));document.head.appendChild(s)})}
+function editorPanel(){openSheet(`<h2 style="font-size:17px">Modo editor</h2><p class="note">Sube el Excel con las columnas PERKINS, CAT, STOCK MIAMI, DESCRIPCION y PRECIO VENTA. Reemplaza todo el listado actual.</p><input type="file" id="xl" accept=".xlsx,.xls,.csv"><div class="note" id="msg"></div><div class="act" style="justify-content:space-between"><button class="btn sec" data-close>Cerrar</button><button class="btn" id="pub" disabled>Publicar listado</button></div><p class="note">Para modificar un solo producto, usa el botón Editar de su tarjeta.</p>`);
+let parsed=null;$('#xl').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#msg').textContent='Leyendo…';try{await loadXlsx();const wb=XLSX.read(await f.arrayBuffer());const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+const get=(r,pre)=>{const k=Object.keys(r).find(k=>norm(k).trim().startsWith(pre));return k?r[k]:''};const cl=x=>String(x).replace(/ /g,'').trim();
+parsed=rows.map(r=>({pk:cl(get(r,'perkins')),cat:cl(get(r,'cat')),s:Number(get(r,'stock'))||0,d:cl(get(r,'descrip')),p:Number(String(get(r,'precio')).replace(/[^0-9.-]/g,''))||0})).filter(x=>x.pk&&x.d);
+if(!parsed.length)throw new Error('No encontré filas válidas. Revisa los nombres de columnas.');$('#msg').textContent=parsed.length+' productos detectados. Pulsa Publicar para reemplazar el listado.';$('#pub').disabled=false}catch(err){parsed=null;$('#msg').textContent='Error: '+err.message}};
+$('#pub').onclick=async()=>{if(!parsed)return;$('#pub').disabled=true;try{await save(parsed);closeSheet()}catch(e){$('#msg').textContent='No se pudo guardar: '+(e.message||e.code);$('#pub').disabled=false}}}
+/* ---- eventos ---- */
+$('#q').oninput=view;$('#sort').onchange=view;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-st],[data-a],[data-m],[data-e],[data-close]');if(!b)return;
+if(b.dataset.close!==undefined)closeSheet();
+else if(b.dataset.c!==undefined){cat=cat===b.dataset.c?'all':b.dataset.c;chips();chart();view()}
+else if(b.dataset.st){st=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));view()}
+else if(b.dataset.a){cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;view();dock()}
+else if(b.dataset.m){cart[b.dataset.m]=Math.max(0,(cart[b.dataset.m]||0)-1);view();dock()}
+else if(b.dataset.e)editItem(b.dataset.e)});
+$('#open').onclick=sheet;$('#edmode').onclick=editorPanel;
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+const tip=$('#tip');document.addEventListener('pointerover',e=>{const b=e.target.closest('[data-tip]');if(!b){tip.style.display='none';return}tip.textContent=b.dataset.tip;tip.style.display='block';const r=b.getBoundingClientRect();tip.style.left=Math.min(r.left+20,innerWidth-230)+'px';tip.style.top=(r.top-36)+'px'});
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('[data-tip]'))tip.style.display='none'});
+setData(DATA,BASE_TS);
+/* ---- datos en vivo: solo si el visitante tiene sesión en Claude; si no, se usa el listado incluido en la página ---- */
+(async()=>{try{if(!window.claude||!claude.use)return;const user=await claude.use('user');const db=await claude.use('db');
+if(user){try{editor=!!(await user.canEdit())}catch(e){}}
+if(db){dbDoc=db.doc('catalog/current');dbDoc.onSnapshot(s=>{if(!s.exists)return;const v=s.data();if(v&&Array.isArray(v.items)&&v.items.length&&Number(v.updatedAt)>BASE_TS){live=true;setData(v.items,v.updatedAt)}},()=>{})}
+else editor=false;
+if(editor&&dbDoc){$('#edmode').style.display='';view()}}catch(e){}})();
+</script>
+</body></html>
