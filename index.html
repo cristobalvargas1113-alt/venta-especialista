@@ -63,6 +63,45 @@ select{font:inherit;font-size:13px;padding:7px 10px;border-radius:999px;border:1
 .sheet>div{background:var(--surface);width:100%;max-height:85vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px;max-width:760px;margin:0 auto}
 .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:6px 9px;border-radius:8px;z-index:30;display:none;max-width:220px}
+
+#quote{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding-bottom:30px}
+#quote[hidden]{display:none}
+.q-bar{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-bar .btn{padding:9px 12px;font-size:14px}
+.q-wrap{max-width:780px;margin:0 auto;padding:12px}
+.q-form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 12px 12px;margin-bottom:12px}
+.q-form .g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.q-form select{width:100%;margin-top:4px;border-radius:10px;padding:10px}
+.doc{background:#fff;color:#111;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.18);overflow:hidden;font-size:12.5px;line-height:1.4}
+.doc .top{background:#10301c;color:#fff;padding:16px 18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc .top img{width:min(70%,280px);display:block}
+.doc .top .row2{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:14px}
+.doc h2.t{margin:0;font-size:20px;letter-spacing:.06em;color:#fff}
+.doc .meta{text-align:right;font-size:12px}
+.doc .body{padding:16px 18px}
+.doc .box{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;border:1px solid #d9ddd7;border-radius:6px;padding:10px 12px;margin-bottom:14px}
+.doc .box b{display:block;font-size:10.5px;color:#666;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.doc table{width:100%;border-collapse:collapse}
+.doc th{background:#eef2ec;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc td{padding:7px 6px;border-bottom:1px solid #e6e9e3;vertical-align:top}
+.doc .r{text-align:right;white-space:nowrap}
+.doc .cd{font-size:10.5px;color:#666}
+.doc .tot{margin:12px 0 0 auto;width:min(100%,280px)}
+.doc .tot div{display:flex;justify-content:space-between;padding:4px 6px}
+.doc .tot .g{border-top:2px solid #10301c;font-weight:700;font-size:15px;margin-top:4px;padding-top:7px}
+.doc .cond{margin-top:16px;font-size:11px;color:#444}
+.doc .cond h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#111}
+.doc .cond li{margin-bottom:2px}
+.doc .foot{margin-top:16px;padding-top:8px;border-top:1px solid #d9ddd7;font-size:10.5px;color:#666;text-align:center}
+@media print{
+body>*:not(#quote){display:none!important}
+body{padding:0!important;background:#fff!important}
+#quote{position:static!important;overflow:visible!important;background:#fff!important;padding:0!important}
+.no-print{display:none!important}
+.q-wrap{padding:0;max-width:none}
+.doc{box-shadow:none;border-radius:0}
+@page{margin:12mm}
+}
 footer{font-size:11px;color:var(--ink2);text-align:center;padding:16px}
 </style>
 </head>
@@ -89,6 +128,18 @@ footer{font-size:11px;color:var(--ink2);text-align:center;padding:16px}
 </main>
 <div class="dock"><div class="tot" id="dockTot"><b>Cotización vacía</b>Agrega productos</div><button class="btn" id="open" disabled>Ver cotización</button></div>
 <div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+<div id="quote" hidden>
+<div class="q-bar no-print"><button class="btn sec" data-qclose>← Volver</button><button class="btn" id="qpdf">Enviar PDF por WhatsApp</button><button class="btn sec" id="qdl">Descargar PDF</button><a class="btn sec" id="qwa" target="_blank" rel="noopener" href="#">WhatsApp (texto)</a></div>
+<div class="q-wrap">
+<div class="q-form no-print">
+<div class="g"><label class="field">Cliente / empresa<input id="q_cli" autocomplete="off"></label><label class="field">RUT<input id="q_rut" autocomplete="off"></label>
+<label class="field">Contacto<input id="q_con" autocomplete="off"></label><label class="field">WhatsApp del cliente (opcional)<input id="q_tel" inputmode="tel" placeholder="+56 9 1234 5678" autocomplete="off"></label>
+<label class="field">Vendedor<input id="q_ven" autocomplete="off"></label><label class="field">Validez (días)<input id="q_val" type="number" inputmode="numeric" value="7"></label></div>
+<label class="field">Precios<select id="q_iva"><option value="none">Sin especificar IVA</option><option value="net">Precios netos (+ IVA 19%)</option><option value="inc">Precios con IVA incluido</option></select></label>
+<div class="note" id="qmsg">Enviar PDF por WhatsApp abre el menú de compartir del celular con el PDF adjunto: elige WhatsApp y el contacto. El WhatsApp del cliente solo se usa en la opción de texto.</div>
+</div>
+<article class="doc" id="doc"></article>
+</div></div>
 <div id="tip"></div>
 <script>
 let DATA=[{"pk": "P4115P015", "cat": "B225-5437", "s": 1282, "d": "PISTON CON ANILLO STD", "p": 77000, "c": "Pistón y camisa"}, {"pk": "105RS", "cat": "105RS", "s": 558, "d": "CAMISA SEMI TERMINADA", "p": 37000, "c": "Pistón y camisa"}, {"pk": "PU5MB0033", "cat": "B225-7772", "s": 0, "d": "JUEGO METAL BANCADA STD", "p": 34000, "c": "Metales de bancada"}, {"pk": "PU5MB0033A", "cat": "B233-3784", "s": 182, "d": "JUEGO METAL BANCADA .010\"", "p": 34000, "c": "Metales de bancada"}, {"pk": "PU5MB0033B", "cat": "B233-3785", "s": 4, "d": "JUEGO METAL BANCADA .020\"", "p": 34000, "c": "Metales de bancada"}, {"pk": "PU5MB0033C", "cat": "B233-3786", "s": 0, "d": "JUEGO METAL BANCADA .030\"", "p": 34000, "c": "Metales de bancada"}, {"pk": "P31137551/61", "cat": "B032-9090/91", "s": 1138, "d": "JUEGO AXIAL STD", "p": 9000, "c": "Metales de bancada"}, {"pk": "P31137312/22", "cat": "B067-6873/74", "s": 3, "d": "JUEGO AXIAL .007\"", "p": 8000, "c": "Metales de bancada"}, {"pk": "PU5ME0034", "cat": "B225-7781", "s": 376, "d": "JUEGO METAL DE BIELA STD 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PU5ME0034A", "cat": "B233-3788", "s": 146, "d": "JUEGO METAL DE BIELA .010\" 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PU5ME0034B", "cat": "B233-3789", "s": 56, "d": "JUEGO METAL DE BIELA .020\" 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PU5ME0034C", "cat": "B233-3790", "s": 0, "d": "JUEGO METAL DE BIELA .030\" 63,48MM", "p": 36000, "c": "Metales de biela"}, {"pk": "PT410927", "cat": "B360-3986", "s": 0, "d": "JUEGO METAL DE BIELA STD 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "PT420155", "cat": "B468-7762", "s": 109, "d": "JUEGO METAL DE BIELA .010\" 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "PT420154", "cat": "B468-7769", "s": 54, "d": "JUEGO METAL DE BIELA .020\" 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "PT420153", "cat": "B468-7770", "s": 43, "d": "JUEGO METAL DE BIELA .030\" 67,99MM", "p": 39000, "c": "Metales de biela"}, {"pk": "P3112A005", "cat": "B225-5438", "s": 1143, "d": "BUJE DE BIELA SEMI", "p": 13000, "c": "Bielas"}, {"pk": "P4115C314", "cat": "B225-5453", "s": 168, "d": "BIELA 63,48MM", "p": 104000, "c": "Bielas"}, {"pk": "P4115C364", "cat": "B359-0722", "s": 43, "d": "BIELA 67,99MM", "p": 125000, "c": "Bielas"}, {"pk": "P3212V003", "cat": "B225-5439", "s": 2608, "d": "PERNO PARA BIELA 63,48MM", "p": 4000, "c": "Pernos"}, {"pk": "PT400001", "cat": "B323-9312", "s": 152, "d": "PERNO PARA BIELA 67,99MM", "p": 7000, "c": "Pernos"}, {"pk": "P2418F436", "cat": "B4W-5359", "s": 91, "d": "RETEN DELANTERO", "p": 12000, "c": "Retenes"}, {"pk": "P2418F704", "cat": "B232-7449", "s": 321, "d": "RETEN TRASERO", "p": 38000, "c": "Retenes"}, {"pk": "PU5LT0357", "cat": "B276-3420", "s": 494, "d": "KIT SUPERIOR DE EMPAQUETADURA", "p": 105000, "c": "Kits y empaquetaduras"}, {"pk": "PU5LB0382", "cat": "B272-2232", "s": 20, "d": "KIT INFERIOR (CARTER CERRADO)", "p": 132000, "c": "Kits y empaquetaduras"}, {"pk": "PU5LB0383", "cat": "B237-5942", "s": 11, "d": "KIT INFERIOR (CARTER ABIERTO)", "p": 147000, "c": "Kits y empaquetaduras"}, {"pk": "PZZ90239", "cat": "B232-7400", "s": 0, "d": "CIGUEÑAL PARA BIELA 63,48MM", "p": 1358000, "c": "Cigüeñal"}, {"pk": "PZZ90237", "cat": "B359-0715", "s": 0, "d": "CIGUEÑAL PARA BIELA 67,99MM", "p": 1490000, "c": "Cigüeñal"}, {"pk": "P3681E051", "cat": "B240-7194", "s": 104, "d": "EMPAQUETADURA DE CULATA", "p": 65000, "c": "Kits y empaquetaduras"}, {"pk": "P3112D071", "cat": "B232-7440", "s": 347, "d": "METAL DE LEVA STD", "p": 19000, "c": "Metales de bancada"}, {"pk": "P4132F071", "cat": "B225-8329", "s": 213, "d": "BOMBA DE ACEITE", "p": 279000, "c": "Bomba de aceite"}, {"pk": "P3218A011", "cat": "B225-5501", "s": 716, "d": "PERNO DE CULATA CORTO", "p": 11000, "c": "Pernos"}, {"pk": "P3218A012", "cat": "B225-5502", "s": 462, "d": "PERNO DE CULATA LARGO", "p": 13000, "c": "Pernos"}, {"pk": "P3142H071", "cat": "B225-5495", "s": 152, "d": "VALVULA DE ADMISION", "p": 16000, "c": "Válvulas y culata"}, {"pk": "P3142A151", "cat": "B225-5499", "s": 251, "d": "VALVULA DE ESCAPE", "p": 17000, "c": "Válvulas y culata"}, {"pk": "P3313A012", "cat": "B185-0882", "s": 522, "d": "GUIA DE VALVULA", "p": 2000, "c": "Válvulas y culata"}];const BASE_TS=1796065512548;
@@ -116,7 +167,7 @@ function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').classList.ad
 function closeSheet(){$('#sheet').classList.remove('open')}
 function sheet(){const it=Object.entries(cart).filter(e=>e[1]>0).map(e=>({...DATA.find(d=>d.pk===e[0]),n:e[1]})).filter(d=>d.pk);const t=it.reduce((a,d)=>a+d.n*d.p,0);
 const m='Cotización repuestos Caterpillar 3054C\n'+it.map(d=>`• ${d.n} × ${d.d} (${d.pk}/${d.cat}) – ${fmt(d.n*d.p)}`).join('\n')+`\nTotal referencial: ${fmt(t)}`;
-openSheet(`<h2 style="font-size:17px">Cotización</h2>`+it.map(d=>`<div class="line"><span>${d.n} × ${esc(d.d)}<br><span class="codes">${esc(d.pk)} / ${esc(d.cat)}</span></span><b>${fmt(d.n*d.p)}</b></div>`).join('')+`<div class="line"><b>Total referencial</b><b>${fmt(t)}</b></div><div class="act" style="justify-content:space-between;margin-top:14px"><button class="btn sec" data-close>Cerrar</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">Enviar por WhatsApp</a></div>`)}
+openSheet(`<h2 style="font-size:17px">Cotización</h2>`+it.map(d=>`<div class="line"><span>${d.n} × ${esc(d.d)}<br><span class="codes">${esc(d.pk)} / ${esc(d.cat)}</span></span><b>${fmt(d.n*d.p)}</b></div>`).join('')+`<div class="line"><b>Total referencial</b><b>${fmt(t)}</b></div><button class="btn" style="width:100%;margin-top:14px" data-formal>Generar cotización formal</button><div class="act" style="justify-content:space-between;margin-top:10px"><button class="btn sec" data-close>Cerrar</button><a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">WhatsApp rápido</a></div>`)}
 function all(){chips();chart();view();dock()}
 /* ---- edición (solo Editores) ---- */
 async function save(items){if(!dbDoc)throw new Error('Sin conexión con la base de datos');await dbDoc.set({items:items.map(d=>({pk:d.pk,cat:d.cat,s:d.s,d:d.d,p:d.p})),updatedAt:Date.now()})}
@@ -133,13 +184,83 @@ if(!parsed.length)throw new Error('No encontré filas válidas. Revisa los nombr
 $('#pub').onclick=async()=>{if(!parsed)return;$('#pub').disabled=true;try{await save(parsed);closeSheet()}catch(e){$('#msg').textContent='No se pudo guardar: '+(e.message||e.code);$('#pub').disabled=false}}}
 /* ---- eventos ---- */
 $('#q').oninput=view;$('#sort').onchange=view;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-st],[data-a],[data-m],[data-e],[data-close]');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-st],[data-a],[data-m],[data-e],[data-close],[data-formal],[data-qclose]');if(!b)return;
+if(b.dataset.formal!==undefined){openQuote();return}if(b.dataset.qclose!==undefined){$('#quote').hidden=true;return}
 if(b.dataset.close!==undefined)closeSheet();
 else if(b.dataset.c!==undefined){cat=cat===b.dataset.c?'all':b.dataset.c;chips();chart();view()}
 else if(b.dataset.st){st=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));view()}
 else if(b.dataset.a){cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;view();dock()}
 else if(b.dataset.m){cart[b.dataset.m]=Math.max(0,(cart[b.dataset.m]||0)-1);view();dock()}
 else if(b.dataset.e)editItem(b.dataset.e)});
+
+/* ---- cotización formal ---- */
+let qNo='',qDate=null;
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fdate=d=>d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();
+const val=id=>($(id).value||'').trim();
+function qItems(){return Object.entries(cart).filter(e=>e[1]>0).map(e=>({...DATA.find(d=>d.pk===e[0]),n:e[1]})).filter(d=>d.pk)}
+function qTotals(it){const sum=it.reduce((a,d)=>a+d.n*d.p,0),m=val('#q_iva');
+if(m==='net'){const iva=Math.round(sum*0.19);return{rows:[['Subtotal neto',sum],['IVA 19%',iva]],total:sum+iva,label:'Total'}}
+if(m==='inc'){const net=Math.round(sum/1.19);return{rows:[['Subtotal neto',net],['IVA 19%',sum-net]],total:sum,label:'Total (IVA incl.)'}}
+return{rows:[],total:sum,label:'Total'}}
+function qText(it,t){const L=['*COTIZACIÓN '+qNo+'*','AgroPlanet · Venta Especialista Internacional','Fecha: '+fdate(qDate)];
+if(val('#q_cli'))L.push('Cliente: '+val('#q_cli')+(val('#q_rut')?' · RUT '+val('#q_rut'):''));
+if(val('#q_con'))L.push('Contacto: '+val('#q_con'));L.push('');
+it.forEach((d,i)=>L.push((i+1)+'. '+d.d+' ('+d.pk+' / '+d.cat+')\n   '+d.n+' × '+fmt(d.p)+' = '+fmt(d.n*d.p)));L.push('');
+t.rows.forEach(r=>L.push(r[0]+': '+fmt(r[1])));L.push('*'+t.label+': '+fmt(t.total)+'*','Valores en CLP. Validez: '+(Number(val('#q_val'))||7)+' días.');
+if(val('#q_ven'))L.push('Vendedor: '+val('#q_ven'));return L.join('\n')}
+function renderDoc(){const it=qItems(),t=qTotals(it),vd=Number(val('#q_val'))||7,until=new Date(qDate.getTime()+vd*864e5),dash=s=>esc(s||'—');
+$('#doc').innerHTML=`<div class="top"><img src="logo.png" alt="AgroPlanet"><div class="row2"><h2 class="t">COTIZACIÓN</h2><div class="meta"><b>N° ${esc(qNo)}</b><br>Fecha: ${esc(fdate(qDate))}<br>Válida hasta: ${esc(fdate(until))}</div></div></div>
+<div class="body"><div class="box"><div><b>Cliente</b>${dash(val('#q_cli'))}</div><div><b>RUT</b>${dash(val('#q_rut'))}</div><div><b>Contacto</b>${dash(val('#q_con'))}</div><div><b>Vendedor</b>${dash(val('#q_ven'))}</div></div>
+<div style="font-weight:700;margin-bottom:6px">Repuestos motor Caterpillar 3054C (Perkins)</div>
+<table><thead><tr><th>#</th><th>Descripción</th><th class="r">Cant.</th><th class="r">P. unit.</th><th class="r">Subtotal</th></tr></thead><tbody>${it.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.d)}<div class="cd">Perkins ${esc(d.pk)} · CAT ${esc(d.cat)}${d.s<=0?' · Sin stock actual, sujeto a disponibilidad':''}</div></td><td class="r">${d.n}</td><td class="r">${fmt(d.p)}</td><td class="r">${fmt(d.n*d.p)}</td></tr>`).join('')}</tbody></table>
+<div class="tot">${t.rows.map(r=>`<div><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')}<div class="g"><span>${t.label}</span><span>${fmt(t.total)}</span></div></div>
+<div class="cond"><h4>Condiciones</h4><ul style="margin:0;padding-left:16px"><li>Valores expresados en pesos chilenos (CLP).</li><li>Oferta válida por ${vd} día${vd===1?'':'s'} desde la fecha de emisión.</li><li>Stock referencial en Miami, sujeto a confirmación al momento de la compra. Plazo de importación a confirmar con su vendedor.</li></ul></div>
+<div class="foot">AgroPlanet · Pasión por el campo desde 1956</div></div>`;
+const text=qText(it,t),tel=val('#q_tel').replace(/\D/g,'');
+$('#qwa').href='https://wa.me/'+(tel.length>=8?tel:'')+'?text='+encodeURIComponent(text)}
+function openQuote(){if(!qItems().length)return;qDate=new Date();const p=n=>String(n).padStart(2,'0');qNo='COT-'+qDate.getFullYear()+p(qDate.getMonth()+1)+p(qDate.getDate())+'-'+p(qDate.getHours())+p(qDate.getMinutes());
+closeSheet();loadJsPdf().catch(()=>{});logoData().catch(()=>{});$('#quote').hidden=false;$('#quote').scrollTop=0;renderDoc()}
+document.querySelectorAll('#quote input,#quote select').forEach(x=>x.addEventListener('input',renderDoc));
+
+
+/* ---- PDF ---- */
+const msg=t=>{$('#qmsg').textContent=t;let o=$('#qtoast');if(!o){o=document.createElement('div');o.id='qtoast';o.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;z-index:60;background:#191919;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;display:none;box-shadow:0 4px 16px rgba(0,0,0,.3)';document.body.appendChild(o)}o.textContent=t;o.style.display=t?'block':'none';clearTimeout(o._t);if(t&&!/Generando/.test(t))o._t=setTimeout(()=>o.style.display='none',9000)};
+let _jp=null,_logo=null;
+function loadJsPdf(){if(window.jspdf)return Promise.resolve();if(_jp)return _jp;return _jp=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=()=>{_jp=null;rej(new Error('No se pudo cargar el generador de PDF (revisa tu conexión)'))};document.head.appendChild(s)})}
+async function logoData(){if(_logo)return _logo;const img=new Image();img.src='logo.png';await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);return _logo={url:c.toDataURL('image/png'),r:img.naturalHeight/img.naturalWidth}}
+async function buildPdf(){await loadJsPdf();const lg=await logoData();const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+const G=[16,48,28],W=210,M=14,R=W-M,it=qItems(),t=qTotals(it),vd=Number(val('#q_val'))||7,until=new Date(qDate.getTime()+vd*864e5);
+const txt=(s,x,y,o)=>doc.text(Array.isArray(s)?s:String(s),x,y,o);
+doc.setFillColor(...G);doc.rect(0,0,W,42,'F');doc.addImage(lg.url,'PNG',M,10,70,70*lg.r);
+doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);txt('COTIZACIÓN',M,35);
+doc.setFontSize(10);txt('N° '+qNo,R,27,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9);txt('Fecha: '+fdate(qDate),R,32,{align:'right'});txt('Válida hasta: '+fdate(until),R,37,{align:'right'});
+doc.setTextColor(17,17,17);
+doc.setDrawColor(217,221,215);doc.roundedRect(M,48,R-M,22,1.5,1.5);
+[['CLIENTE',val('#q_cli'),M+4,55],['RUT',val('#q_rut'),M+100,55],['CONTACTO',val('#q_con'),M+4,64],['VENDEDOR',val('#q_ven'),M+100,64]].forEach(([l,v,x,y])=>{doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(110,110,110);txt(l,x,y);doc.setFontSize(9.5);doc.setTextColor(17,17,17);txt(doc.splitTextToSize(v||'—',82)[0],x,y+4)});
+doc.setFont('helvetica','bold');doc.setFontSize(10);txt('Repuestos motor Caterpillar 3054C (Perkins)',M,79);
+const X={n:M+1,d:M+9,q:R-62,u:R-30,s:R-1};
+function head(y){doc.setFillColor(238,242,236);doc.rect(M,y,R-M,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(17,17,17);txt('#',X.n,y+4.7);txt('DESCRIPCIÓN',X.d,y+4.7);txt('CANT.',X.q,y+4.7,{align:'right'});txt('P. UNIT.',X.u,y+4.7,{align:'right'});txt('SUBTOTAL',X.s,y+4.7,{align:'right'});return y+7}
+let y=head(83);
+it.forEach((d,i)=>{doc.setFont('helvetica','normal');doc.setFontSize(9);const dl=doc.splitTextToSize(d.d,92);doc.setFontSize(7.5);const cl=doc.splitTextToSize('Perkins '+d.pk+' · CAT '+d.cat+(d.s<=0?' · Sin stock actual, sujeto a disponibilidad':''),92);const h=dl.length*4+cl.length*3.3+3.5;
+if(y+h>272){doc.addPage();y=head(18)}
+doc.setFontSize(9);doc.setTextColor(17,17,17);txt(i+1,X.n,y+4.5);txt(dl,X.d,y+4.5);doc.setFontSize(7.5);doc.setTextColor(110,110,110);txt(cl,X.d,y+4.5+dl.length*4);
+doc.setFontSize(9);doc.setTextColor(17,17,17);txt(d.n,X.q,y+4.5,{align:'right'});txt(fmt(d.p),X.u,y+4.5,{align:'right'});txt(fmt(d.n*d.p),X.s,y+4.5,{align:'right'});
+y+=h;doc.setDrawColor(230,233,227);doc.line(M,y,R,y)});
+const need=t.rows.length*6+14+38;if(y+need>275){doc.addPage();y=18}
+y+=7;doc.setFontSize(9.5);doc.setFont('helvetica','normal');
+t.rows.forEach(r=>{txt(r[0],R-62,y);txt(fmt(r[1]),X.s,y,{align:'right'});y+=6});
+doc.setDrawColor(...G);doc.setLineWidth(.6);doc.line(R-62,y-3.5,R,y-3.5);doc.setLineWidth(.2);doc.setFont('helvetica','bold');doc.setFontSize(12);txt(t.label,R-62,y+2);txt(fmt(t.total),X.s,y+2,{align:'right'});y+=14;
+doc.setFontSize(8);doc.setTextColor(17,17,17);txt('CONDICIONES',M,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(70,70,70);
+const cond=['Valores expresados en pesos chilenos (CLP).','Oferta válida por '+vd+' día'+(vd===1?'':'s')+' desde la fecha de emisión.','Stock referencial en Miami, sujeto a confirmación al momento de la compra. Plazo de importación a confirmar con su vendedor.'];
+y+=5;cond.forEach(c=>{const l=doc.splitTextToSize('• '+c,R-M);txt(l,M,y);y+=l.length*4.2});
+const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(217,221,215);doc.line(M,284,R,284);doc.setFontSize(8);doc.setTextColor(110,110,110);txt('AgroPlanet · Pasión por el campo desde 1956',W/2,289,{align:'center'});txt('Página '+p+' de '+n,R,289,{align:'right'})}
+return doc.output('blob')}
+async function pdfAction(mode){msg('Generando PDF…');try{const blob=await buildPdf(),name='Cotizacion_'+qNo+'.pdf',file=new File([blob],name,{type:'application/pdf'});
+if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Cotización '+qNo,text:'Cotización AgroPlanet '+qNo});msg('');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+msg(mode==='share'?'Este navegador no permite compartir archivos. El PDF se descargó: adjúntalo en WhatsApp.':'PDF descargado.')}catch(e){msg('No se pudo generar el PDF: '+(e.message||e))}}
+$('#qpdf').onclick=()=>pdfAction('share');$('#qdl').onclick=()=>pdfAction('dl');
 $('#open').onclick=sheet;$('#edmode').onclick=editorPanel;
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 const tip=$('#tip');document.addEventListener('pointerover',e=>{const b=e.target.closest('[data-tip]');if(!b){tip.style.display='none';return}tip.textContent=b.dataset.tip;tip.style.display='block';const r=b.getBoundingClientRect();tip.style.left=Math.min(r.left+20,innerWidth-230)+'px';tip.style.top=(r.top-36)+'px'});
