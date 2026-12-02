@@ -133,10 +133,10 @@ footer{font-size:11px;color:var(--ink2);text-align:center;padding:16px}
 <div class="q-wrap">
 <div class="q-form no-print">
 <div class="g"><label class="field">Cliente / empresa<input id="q_cli" autocomplete="off"></label><label class="field">RUT<input id="q_rut" autocomplete="off"></label>
-<label class="field">Contacto<input id="q_con" autocomplete="off"></label><label class="field">WhatsApp del cliente (opcional)<input id="q_tel" inputmode="tel" placeholder="+56 9 1234 5678" autocomplete="off"></label>
-<label class="field">Vendedor<input id="q_ven" autocomplete="off"></label><label class="field">Validez (días)<input id="q_val" type="number" inputmode="numeric" value="7"></label></div>
+<label class="field">Contacto<input id="q_con" autocomplete="off"></label><label class="field">Teléfono / WhatsApp del cliente<input id="q_tel" inputmode="tel" placeholder="+56 9 1234 5678" autocomplete="off"></label>
+<label class="field">Correo electrónico<input id="q_mail" type="email" inputmode="email" autocomplete="off"></label><label class="field">Vendedor<input id="q_ven" autocomplete="off"></label><label class="field">Validez (días)<input id="q_val" type="number" inputmode="numeric" value="7"></label></div>
 <label class="field">Precios<select id="q_iva"><option value="none">Sin especificar IVA</option><option value="net">Precios netos (+ IVA 19%)</option><option value="inc">Precios con IVA incluido</option></select></label>
-<div class="note" id="qmsg">Enviar PDF por WhatsApp abre el menú de compartir del celular con el PDF adjunto: elige WhatsApp y el contacto. El WhatsApp del cliente solo se usa en la opción de texto.</div>
+<label class="field" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="q_ok" style="width:22px;height:22px;margin:0;flex:none"><span>El cliente acepta y autoriza el uso de sus datos personales (RUT, número de teléfono y correo electrónico) para emitir y gestionar esta cotización.</span></label><div class="note" id="qmsg">Enviar PDF por WhatsApp abre el menú de compartir del celular con el PDF adjunto: elige WhatsApp y el contacto. Si indicas el teléfono del cliente, la opción de texto abre directo su chat.</div>
 </div>
 <article class="doc" id="doc"></article>
 </div></div>
@@ -198,6 +198,10 @@ let qNo='',qDate=null;
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const fdate=d=>d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();
 const val=id=>($(id).value||'').trim();
+const CONSENT='El cliente acepta y autoriza a AgroPlanet a usar los datos personales entregados (RUT, número de teléfono y correo electrónico) únicamente para emitir y gestionar esta cotización.';
+const hasPersonal=()=>['#q_rut','#q_tel','#q_mail'].some(id=>val(id));
+const consentOn=()=>hasPersonal()&&$('#q_ok').checked;
+function consentOk(){if(hasPersonal()&&!$('#q_ok').checked){msg('Marca el consentimiento del cliente para usar su RUT, teléfono o correo.');$('#q_ok').scrollIntoView({block:'center'});return false}return true}
 function qItems(){return Object.entries(cart).filter(e=>e[1]>0).map(e=>({...DATA.find(d=>d.pk===e[0]),n:e[1]})).filter(d=>d.pk)}
 function qTotals(it){const sum=it.reduce((a,d)=>a+d.n*d.p,0),m=val('#q_iva');
 if(m==='net'){const iva=Math.round(sum*0.19);return{rows:[['Subtotal neto',sum],['IVA 19%',iva]],total:sum+iva,label:'Total'}}
@@ -205,23 +209,23 @@ if(m==='inc'){const net=Math.round(sum/1.19);return{rows:[['Subtotal neto',net],
 return{rows:[],total:sum,label:'Total'}}
 function qText(it,t){const L=['*COTIZACIÓN '+qNo+'*','AgroPlanet · Venta Especialista Internacional','Fecha: '+fdate(qDate)];
 if(val('#q_cli'))L.push('Cliente: '+val('#q_cli')+(val('#q_rut')?' · RUT '+val('#q_rut'):''));
-if(val('#q_con'))L.push('Contacto: '+val('#q_con'));L.push('');
-it.forEach((d,i)=>L.push((i+1)+'. '+d.d+' ('+d.pk+' / '+d.cat+')\n   '+d.n+' × '+fmt(d.p)+' = '+fmt(d.n*d.p)));L.push('');
-t.rows.forEach(r=>L.push(r[0]+': '+fmt(r[1])));L.push('*'+t.label+': '+fmt(t.total)+'*','Valores en CLP. Validez: '+(Number(val('#q_val'))||7)+' días.');
+if(val('#q_con'))L.push('Contacto: '+val('#q_con'));if(val('#q_tel'))L.push('Teléfono: '+val('#q_tel'));if(val('#q_mail'))L.push('Correo: '+val('#q_mail'));L.push('');
+it.forEach((d,i)=>L.push((i+1)+'. *'+d.d+'* ('+d.pk+' / '+d.cat+')\n   '+d.n+' × '+fmt(d.p)+' = '+fmt(d.n*d.p)));L.push('');
+t.rows.forEach(r=>L.push(r[0]+': '+fmt(r[1])));L.push('*'+t.label+': '+fmt(t.total)+'*','Valores en CLP. Validez: '+(Number(val('#q_val'))||7)+' días.','Plazo de importación de 7 a 10 días. Confirmar con vendedor.');if(consentOn())L.push('Consentimiento: el cliente autoriza el uso de su RUT, teléfono y correo para esta cotización.');
 if(val('#q_ven'))L.push('Vendedor: '+val('#q_ven'));return L.join('\n')}
 function renderDoc(){const it=qItems(),t=qTotals(it),vd=Number(val('#q_val'))||7,until=new Date(qDate.getTime()+vd*864e5),dash=s=>esc(s||'—');
 $('#doc').innerHTML=`<div class="top"><img src="logo.png" alt="AgroPlanet"><div class="row2"><h2 class="t">COTIZACIÓN</h2><div class="meta"><b>N° ${esc(qNo)}</b><br>Fecha: ${esc(fdate(qDate))}<br>Válida hasta: ${esc(fdate(until))}</div></div></div>
-<div class="body"><div class="box"><div><b>Cliente</b>${dash(val('#q_cli'))}</div><div><b>RUT</b>${dash(val('#q_rut'))}</div><div><b>Contacto</b>${dash(val('#q_con'))}</div><div><b>Vendedor</b>${dash(val('#q_ven'))}</div></div>
+<div class="body"><div class="box"><div><b>Cliente</b>${dash(val('#q_cli'))}</div><div><b>RUT</b>${dash(val('#q_rut'))}</div><div><b>Contacto</b>${dash(val('#q_con'))}</div><div><b>Vendedor</b>${dash(val('#q_ven'))}</div><div><b>Teléfono</b>${dash(val('#q_tel'))}</div><div><b>Correo</b>${dash(val('#q_mail'))}</div></div>
 <div style="font-weight:700;margin-bottom:6px">Repuestos motor Caterpillar 3054C (Perkins)</div>
 <table><thead><tr><th>#</th><th>Descripción</th><th class="r">Cant.</th><th class="r">P. unit.</th><th class="r">Subtotal</th></tr></thead><tbody>${it.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.d)}<div class="cd">Perkins ${esc(d.pk)} · CAT ${esc(d.cat)}${d.s<=0?' · Sin stock actual, sujeto a disponibilidad':''}</div></td><td class="r">${d.n}</td><td class="r">${fmt(d.p)}</td><td class="r">${fmt(d.n*d.p)}</td></tr>`).join('')}</tbody></table>
 <div class="tot">${t.rows.map(r=>`<div><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')}<div class="g"><span>${t.label}</span><span>${fmt(t.total)}</span></div></div>
-<div class="cond"><h4>Condiciones</h4><ul style="margin:0;padding-left:16px"><li>Valores expresados en pesos chilenos (CLP).</li><li>Oferta válida por ${vd} día${vd===1?'':'s'} desde la fecha de emisión.</li><li>Stock referencial en Miami, sujeto a confirmación al momento de la compra. Plazo de importación a confirmar con su vendedor.</li></ul></div>
+<div class="cond"><h4>Condiciones</h4><ul style="margin:0;padding-left:16px"><li>Valores expresados en pesos chilenos (CLP).</li><li>Oferta válida por ${vd} día${vd===1?'':'s'} desde la fecha de emisión.</li><li>Stock referencial en Miami, sujeto a confirmación al momento de la compra. Plazo de importación de 7 a 10 días. Confirmar con vendedor.</li></ul></div>${consentOn()?`<div class="cond" style="margin-top:10px"><h4>Consentimiento</h4>☑ ${esc(CONSENT)}</div>`:''}
 <div class="foot">AgroPlanet · Pasión por el campo desde 1956</div></div>`;
 const text=qText(it,t),tel=val('#q_tel').replace(/\D/g,'');
 $('#qwa').href='https://wa.me/'+(tel.length>=8?tel:'')+'?text='+encodeURIComponent(text)}
 function openQuote(){if(!qItems().length)return;qDate=new Date();const p=n=>String(n).padStart(2,'0');qNo='COT-'+qDate.getFullYear()+p(qDate.getMonth()+1)+p(qDate.getDate())+'-'+p(qDate.getHours())+p(qDate.getMinutes());
 closeSheet();loadJsPdf().catch(()=>{});logoData().catch(()=>{});$('#quote').hidden=false;$('#quote').scrollTop=0;renderDoc()}
-document.querySelectorAll('#quote input,#quote select').forEach(x=>x.addEventListener('input',renderDoc));
+document.querySelectorAll('#quote input,#quote select').forEach(x=>{x.addEventListener('input',renderDoc);x.addEventListener('change',renderDoc)});
 
 
 /* ---- PDF ---- */
@@ -236,31 +240,32 @@ doc.setFillColor(...G);doc.rect(0,0,W,42,'F');doc.addImage(lg.url,'PNG',M,10,70,
 doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);txt('COTIZACIÓN',M,35);
 doc.setFontSize(10);txt('N° '+qNo,R,27,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9);txt('Fecha: '+fdate(qDate),R,32,{align:'right'});txt('Válida hasta: '+fdate(until),R,37,{align:'right'});
 doc.setTextColor(17,17,17);
-doc.setDrawColor(217,221,215);doc.roundedRect(M,48,R-M,22,1.5,1.5);
-[['CLIENTE',val('#q_cli'),M+4,55],['RUT',val('#q_rut'),M+100,55],['CONTACTO',val('#q_con'),M+4,64],['VENDEDOR',val('#q_ven'),M+100,64]].forEach(([l,v,x,y])=>{doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(110,110,110);txt(l,x,y);doc.setFontSize(9.5);doc.setTextColor(17,17,17);txt(doc.splitTextToSize(v||'—',82)[0],x,y+4)});
-doc.setFont('helvetica','bold');doc.setFontSize(10);txt('Repuestos motor Caterpillar 3054C (Perkins)',M,79);
+doc.setDrawColor(217,221,215);doc.roundedRect(M,48,R-M,31,1.5,1.5);
+[['CLIENTE',val('#q_cli'),M+4,55],['RUT',val('#q_rut'),M+100,55],['CONTACTO',val('#q_con'),M+4,64],['VENDEDOR',val('#q_ven'),M+100,64],['TELÉFONO',val('#q_tel'),M+4,73],['CORREO',val('#q_mail'),M+100,73]].forEach(([l,v,x,y])=>{doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(110,110,110);txt(l,x,y);doc.setFontSize(9.5);doc.setTextColor(17,17,17);txt(doc.splitTextToSize(v||'—',82)[0],x,y+4)});
+doc.setFont('helvetica','bold');doc.setFontSize(10);txt('Repuestos motor Caterpillar 3054C (Perkins)',M,88);
 const X={n:M+1,d:M+9,q:R-62,u:R-30,s:R-1};
 function head(y){doc.setFillColor(238,242,236);doc.rect(M,y,R-M,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(17,17,17);txt('#',X.n,y+4.7);txt('DESCRIPCIÓN',X.d,y+4.7);txt('CANT.',X.q,y+4.7,{align:'right'});txt('P. UNIT.',X.u,y+4.7,{align:'right'});txt('SUBTOTAL',X.s,y+4.7,{align:'right'});return y+7}
-let y=head(83);
+let y=head(92);
 it.forEach((d,i)=>{doc.setFont('helvetica','normal');doc.setFontSize(9);const dl=doc.splitTextToSize(d.d,92);doc.setFontSize(7.5);const cl=doc.splitTextToSize('Perkins '+d.pk+' · CAT '+d.cat+(d.s<=0?' · Sin stock actual, sujeto a disponibilidad':''),92);const h=dl.length*4+cl.length*3.3+3.5;
 if(y+h>272){doc.addPage();y=head(18)}
 doc.setFontSize(9);doc.setTextColor(17,17,17);txt(i+1,X.n,y+4.5);txt(dl,X.d,y+4.5);doc.setFontSize(7.5);doc.setTextColor(110,110,110);txt(cl,X.d,y+4.5+dl.length*4);
 doc.setFontSize(9);doc.setTextColor(17,17,17);txt(d.n,X.q,y+4.5,{align:'right'});txt(fmt(d.p),X.u,y+4.5,{align:'right'});txt(fmt(d.n*d.p),X.s,y+4.5,{align:'right'});
 y+=h;doc.setDrawColor(230,233,227);doc.line(M,y,R,y)});
-const need=t.rows.length*6+14+38;if(y+need>275){doc.addPage();y=18}
+const need=t.rows.length*6+14+38+(consentOn()?18:0);if(y+need>275){doc.addPage();y=18}
 y+=7;doc.setFontSize(9.5);doc.setFont('helvetica','normal');
 t.rows.forEach(r=>{txt(r[0],R-62,y);txt(fmt(r[1]),X.s,y,{align:'right'});y+=6});
 doc.setDrawColor(...G);doc.setLineWidth(.6);doc.line(R-62,y-3.5,R,y-3.5);doc.setLineWidth(.2);doc.setFont('helvetica','bold');doc.setFontSize(12);txt(t.label,R-62,y+2);txt(fmt(t.total),X.s,y+2,{align:'right'});y+=14;
 doc.setFontSize(8);doc.setTextColor(17,17,17);txt('CONDICIONES',M,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(70,70,70);
-const cond=['Valores expresados en pesos chilenos (CLP).','Oferta válida por '+vd+' día'+(vd===1?'':'s')+' desde la fecha de emisión.','Stock referencial en Miami, sujeto a confirmación al momento de la compra. Plazo de importación a confirmar con su vendedor.'];
+const cond=['Valores expresados en pesos chilenos (CLP).','Oferta válida por '+vd+' día'+(vd===1?'':'s')+' desde la fecha de emisión.','Stock referencial en Miami, sujeto a confirmación al momento de la compra. Plazo de importación de 7 a 10 días. Confirmar con vendedor.'];
 y+=5;cond.forEach(c=>{const l=doc.splitTextToSize('• '+c,R-M);txt(l,M,y);y+=l.length*4.2});
+if(consentOn()){y+=3;doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(17,17,17);txt('CONSENTIMIENTO',M,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(70,70,70);y+=5;const l=doc.splitTextToSize('[X] '+CONSENT,R-M);txt(l,M,y);y+=l.length*4.2}
 const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(217,221,215);doc.line(M,284,R,284);doc.setFontSize(8);doc.setTextColor(110,110,110);txt('AgroPlanet · Pasión por el campo desde 1956',W/2,289,{align:'center'});txt('Página '+p+' de '+n,R,289,{align:'right'})}
 return doc.output('blob')}
-async function pdfAction(mode){msg('Generando PDF…');try{const blob=await buildPdf(),name='Cotizacion_'+qNo+'.pdf',file=new File([blob],name,{type:'application/pdf'});
+async function pdfAction(mode){if(!consentOk())return;msg('Generando PDF…');try{const blob=await buildPdf(),name='Cotizacion_'+qNo+'.pdf',file=new File([blob],name,{type:'application/pdf'});
 if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Cotización '+qNo,text:'Cotización AgroPlanet '+qNo});msg('');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 msg(mode==='share'?'Este navegador no permite compartir archivos. El PDF se descargó: adjúntalo en WhatsApp.':'PDF descargado.')}catch(e){msg('No se pudo generar el PDF: '+(e.message||e))}}
-$('#qpdf').onclick=()=>pdfAction('share');$('#qdl').onclick=()=>pdfAction('dl');
+$('#qwa').addEventListener('click',e=>{if(!consentOk())e.preventDefault()});$('#qpdf').onclick=()=>pdfAction('share');$('#qdl').onclick=()=>pdfAction('dl');
 $('#open').onclick=sheet;$('#edmode').onclick=editorPanel;
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 const tip=$('#tip');document.addEventListener('pointerover',e=>{const b=e.target.closest('[data-tip]');if(!b){tip.style.display='none';return}tip.textContent=b.dataset.tip;tip.style.display='block';const r=b.getBoundingClientRect();tip.style.left=Math.min(r.left+20,innerWidth-230)+'px';tip.style.top=(r.top-36)+'px'});
